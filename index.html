@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Occhio Blu · Reunião de resultados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Jost', Arial, sans-serif; color: #1F3655; }
+section { padding: 128px 128px 160px; background: #F4F1EC; color: #1F3655; display: flex; flex-direction: column; gap: 40px; counter-increment: page; }
+section.navy { background: #1F3655; color: #F4F1EC; }
+h1 { font-size: 96px; font-weight: 500; line-height: 1.05; margin: 0; }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.1; margin: 0; }
+h3 { font-size: 32px; font-weight: 600; line-height: 1.2; margin: 0; }
+p { margin: 0; }
+.eyebrow { font-size: 24px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: #A0532F; }
+section.navy .eyebrow { color: #D9C3A0; }
+.lead { font-size: 32px; line-height: 1.4; color: #4A5568; }
+section.navy .lead { color: #C9D3E0; }
+.head { display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; gap: 32px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.card { background: #FBFAF7; border-radius: 24px; padding: 36px 40px; display: flex; flex-direction: column; gap: 12px; }
+.card.dark { background: #1F3655; color: #F4F1EC; }
+.card.rose { background: #F3DCE3; }
+.card.gold { background: #EFE4D0; }
+.label { font-size: 24px; letter-spacing: 2px; text-transform: uppercase; color: #5B6577; }
+.card.dark .label { color: #D9C3A0; }
+.num { font-size: 96px; font-weight: 600; line-height: 1; }
+.num-m { font-size: 64px; font-weight: 600; line-height: 1.05; }
+.was { font-size: 32px; color: #7A6A4F; }
+.card.dark .was { color: #C9D3E0; }
+.txt { font-size: 32px; line-height: 1.35; }
+.small { font-size: 24px; line-height: 1.4; color: #5B6577; }
+.card.dark .small { color: #C9D3E0; }
+.bad { color: #A23D5C; }
+.statement { background: #1F3655; color: #F4F1EC; border-radius: 24px; padding: 36px 44px; font-size: 36px; line-height: 1.35; }
+.foot { position: absolute; left: 128px; bottom: 56px; width: 1664px; display: flex; justify-content: space-between; align-items: center; }
+.foot img { width: 176px; height: 24px; object-fit: contain; }
+.foot p { font-size: 24px; color: #5B6577; }
+section.navy .foot p { color: #C9D3E0; }
+.pill { font-size: 24px; font-weight: 600; padding: 6px 18px; border-radius: 999px; background: #EFE4D0; color: #1F3655; align-self: flex-start; }
+.pill.bad { background: #F3DCE3; color: #8E2F4C; }
+.pill.good { background: #1F3655; color: #F4F1EC; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.in { animation: rise 520ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+html,body{margin:0;height:100%;background:#0E1622;overflow:hidden}
+*{box-sizing:border-box}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+#stage>section:not(.active){display:none!important}
+aside{display:none}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.card.gold a{font-weight:600}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:600;border-bottom:2px solid #1F3655;padding:.45em .6em}
+td{border-bottom:1px solid #DDD5C8;padding:.45em .6em}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(14,22,34,.78);backdrop-filter:blur(6px);color:#F4F1EC;font:15px 'Jost',Arial,sans-serif;padding:6px 8px;border-radius:999px;opacity:.15;transition:opacity .25s}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{background:none;border:0;color:inherit;font:inherit;min-width:44px;min-height:40px;border-radius:999px;cursor:pointer}
+#bar button:hover{background:rgba(255,255,255,.12)}
+#bar button:focus-visible{outline:2px solid #C9A46A}
+#count{min-width:64px;text-align:center}
+#notes{position:fixed;right:16px;top:16px;width:min(460px,90vw);max-height:70vh;overflow:auto;background:#FBFAF7;color:#1F3655;font:16px/1.5 'Jost',Arial,sans-serif;padding:18px 20px;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.35);display:none}
+#notes.on{display:block}
+#notes b{display:block;margin-bottom:6px;font-size:13px;letter-spacing:.1em;color:#A0532F}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="navy" style="justify-content: space-between; padding: 128px;" data-transition="fade">
+<img src="assets/logo-white.png" alt="Occhio Blu" style="width: 420px; height: 58px; object-fit: contain;">
+<div class="head" style="gap: 28px;">
+<p class="eyebrow in" style="--i: 0;">Reunião de resultados · dezembro de 2026</p>
+<h1 class="in" style="--i: 1; width: 1400px;">Onde estávamos, onde estamos e como fazer a conta fechar no lucro</h1>
+<p class="lead in" style="--i: 2; width: 1300px;">Vendas do site, anúncios, gargalos da compra e o plano para os próximos 30 dias</p>
+</div>
+<p class="small" style="color: #C9D3E0;">Preparado pela QH4</p>
+<aside>Abrir agradecendo a franqueza da Patrícia no áudio. Deixar claro o objetivo da reunião: sair daqui com a conta do lucro entendida e um critério objetivo para decidir os próximos 30 dias. Nada de decisão no escuro.</aside>
+</section>
+<section id="agenda">
+<div class="head">
+<p class="eyebrow">Roteiro</p>
+<h2>O que vamos ver hoje</h2>
+</div>
+<div class="grid2" style="gap: 24px 48px;">
+<div class="row in" style="--i: 0; align-items: center; gap: 24px;"><p class="pill good">01</p><p class="txt">Onde estávamos: 2025 x 2026</p></div>
+<div class="row in" style="--i: 1; align-items: center; gap: 24px;"><p class="pill good">02</p><p class="txt">O que mudou e o que funcionou</p></div>
+<div class="row in" style="--i: 2; align-items: center; gap: 24px;"><p class="pill good">03</p><p class="txt">Onde as clientes ainda param</p></div>
+<div class="row in" style="--i: 3; align-items: center; gap: 24px;"><p class="pill good">04</p><p class="txt">Como estamos frente ao mercado</p></div>
+<div class="row in" style="--i: 4; align-items: center; gap: 24px;"><p class="pill good">05</p><p class="txt">A conta do lucro e o peso da recompra</p></div>
+<div class="row in" style="--i: 5; align-items: center; gap: 24px;"><p class="pill good">06</p><p class="txt">Plano e meta para os próximos 30 dias</p></div>
+</div>
+<div class="statement in" style="--i: 6;">Objetivo: sair desta reunião com a conta do lucro clara e um critério objetivo para decidir.</div>
+<div class="foot"><img src="assets/logo-navy.png" alt="Occhio Blu"><p>QH4 · 2</p></div>
+<aside>Mostrar que a reunião tem começo, meio e fim. Reforçar: ela pediu precisão para decidir, e é isso que vamos entregar. Os pontos 1 a 4 relembram o que já mandamos no grupo; o 5 e o 6 são o centro da conversa.</aside>
+</section>
+<section id="antes">
+<div class="head">
+<p class="eyebrow">01 · Onde estávamos</p>
+<h2>2025 x 2026, de janeiro a novembro</h2>
+</div>
+<div class="grid3">
+<div class="card in" style="--i: 0;">
+<p class="label">Faturamento do site</p>
+<p class="num-m">R$ 84,4 mil</p>
+<p class="was">2025: R$ 116,9 mil</p>
+<p class="small">28% menor · todas as vendas concluídas no site</p>
+</div>
+<div class="card dark in" style="--i: 1;">
+<p class="label">Vendas vindas de anúncio</p>
+<p class="num-m">R$ 29,5 mil</p>
+<p class="was">2025: R$ 5,4 mil</p>
+<p class="small">Mais de 5 vezes maior</p>
+</div>
+<div class="card in" style="--i: 2;">
+<p class="label">Investimento em anúncio</p>
+<p class="num-m">R$ 17,4 mil</p>
+<p class="was">2025: R$ 49,5 mil</p>
+<p class="small">65% menor · gerenciador do Meta</p>
+</div>
+</div>
+<div class="statement in" style="--i: 3;">A queda do site veio das vendas <b>sem anúncio</b>: o Instagram orgânico caiu de R$ 31,5 mil para R$ 7,5 mil, e o acesso direto, de R$ 63,6 mil para R$ 30,4 mil.</div>
+<div class="foot"><img src="assets/logo-navy.png" alt="Occhio Blu"><p>QH4 · 3</p></div>
+<aside>Mensagem: o anúncio cresceu, quem caiu foi o orgânico. Investimos 65% menos e mesmo assim o faturamento vindo de anúncio foi 5 vezes maior. A queda total do site vem do Instagram sem anúncio e do acesso direto, que dependem de conteúdo e presença da marca, não de tráfego pago. Fontes: pedidos concluídos no WooCommerce (jan a nov) e gerenciador do Meta.</aside>
+</section>
+<section id="desde-maio" class="navy">
+<div class="head">
+<p class="eyebrow">02 · Desde maio de 2026</p>
+<h2>O que mudou desde que a QH4 entrou</h2>
+</div>
+<div class="grid3">
+<div class="card in" style="--i: 0; background: #2A4466;">
+<p class="label" style="color: #D9C3A0;">Investido · mai a nov</p>
+<p class="num-m">R$ 13,1 mil</p>
+<p class="small" style="color: #C9D3E0;">Cerca de R$ 1.870 por mês, menos da metade da média mensal de 2025</p>
+</div>
+<div class="card in" style="--i: 1; background: #F4F1EC; color: #1F3655;">
+<p class="label">Vendas de anúncio no site</p>
+<p class="num-m">R$ 19,9 mil</p>
+<p class="was">Mesmo período de 2025: R$ 4,9 mil</p>
+<p class="small">19 vendas, contra 9 · 4 vezes mais faturamento</p>
+</div>
+<div class="card in" style="--i: 2; background: #2A4466;">
+<p class="label" style="color: #D9C3A0;">Custo de cada venda</p>
+<p class="num-m">R$ 422</p>
+<p class="was" style="color: #C9D3E0;">2025: R$ 798</p>
+<p class="small" style="color: #C9D3E0;">Quase metade do preço · cálculo do Meta</p>
+</div>
+</div>
+<p class="lead in" style="--i: 3; width: 1500px;">Com menos verba por mês, o anúncio passou a trazer mais vendas e cada venda ficou mais barata. Melhorou, mas ainda não é o suficiente: é isso que vamos resolver.</p>
+<div class="foot"><img src="assets/logo-white.png" alt="Occhio Blu"><p>QH4 · 4</p></div>
+<aside>Reconhecer: melhorar não basta, o objetivo é lucro. Este slide mostra a direção certa; os próximos mostram onde ainda trava. O custo por venda de R$ 422 é o do Meta, que conta também quem viu o anúncio e comprou depois ou pelo WhatsApp. Se perguntarem: R$ 13,1 mil dividido pelas 19 vendas identificadas no site dá R$ 688, ainda abaixo de 2025.</aside>
+</section>
+<section id="agora">
+<div class="head">
+<p class="eyebrow">02 · Onde estamos</p>
+<h2>Site antigo x site novo, nas campanhas de venda</h2>
+<p class="lead">Maio a novembro comparado com os últimos 30 dias (8/11 a 7/12) · gerenciador do Meta</p>
+</div>
+<div class="grid3">
+<div class="card in" style="--i: 0;">
+<p class="label">A cada 1.000 visitas, compram</p>
+<p class="was">Antes: 4</p>
+<p class="num">8</p>
+<p class="small">O dobro de compras com o mesmo tráfego</p>
+</div>
+<div class="card in" style="--i: 1;">
+<p class="label">Colocam no carrinho</p>
+<p class="was">Antes: 1,5%</p>
+<p class="num">8%</p>
+<p class="small">5 vezes mais clientes interessadas</p>
+</div>
+<div class="card dark in" style="--i: 2;">
+<p class="label">Custo de cada venda</p>
+<p class="was">Antes: R$ 300</p>
+<p class="num">R$ 174</p>
+<p class="small">42% mais barato</p>
+</div>
+</div>
+<div class="statement in" style="--i: 3;">O site novo funcionou. Agora o problema mudou de lugar: as clientes chegam ao carrinho, mas desistem antes de pagar.</div>
+<div class="foot"><img src="assets/logo-navy.png" alt="Occhio Blu"><p>QH4 · 5</p></div>
+<aside>Estes são os números dos dois desenhos que mandamos no grupo. Ponto principal: a cada 1.000 pessoas que chegam pelo anúncio, antes 4 compravam e agora 8. Custo por venda de R$ 300 para R$ 174, nas campanhas de venda. Atenção: a taxa de carrinho do site antigo pode estar subestimada, porque havia um botão de comprar direto que pulava o carrinho. Por isso o número mais seguro para defender é o de 4 para 8 compras.</aside>
+</section>
+<section id="funil">
+<div class="head">
+<p class="eyebrow">03 · Onde as clientes param</p>
+<h2>O caminho de quem clica no anúncio, últimos 30 dias</h2>
+</div>
+<div class="row" style="gap: 48px; align-items: stretch;">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+<div class="in" style="--i: 0; width: 1040px; background: #1F3655; color: #F4F1EC; border-radius: 20px; padding: 18px 36px; display: flex; justify-content: space-between; align-items: center;"><p style="font-size: 32px;">Chegou ao site</p><p style="font-size: 44px; font-weight: 600;">971</p></div>
+<p class="in" style="--i: 1; font-size: 24px; color: #2F5A35;"><b>8%</b> colocaram no carrinho · melhorou muito</p>
+<div class="in" style="--i: 1; width: 880px; background: #1F3655; color: #F4F1EC; border-radius: 20px; padding: 18px 36px; display: flex; justify-content: space-between; align-items: center;"><p style="font-size: 32px;">Colocou no carrinho</p><p style="font-size: 44px; font-weight: 600;">78</p></div>
+<p class="in" style="--i: 2; font-size: 24px; color: #8E2F4C;"><b>24%</b> foram pagar · de cada 4, só 1 · principal gargalo</p>
+<div class="in" style="--i: 2; width: 720px; background: #A23D5C; color: #FBFAF7; border-radius: 20px; padding: 18px 36px; display: flex; justify-content: space-between; align-items: center;"><p style="font-size: 32px;">Começou a pagar</p><p style="font-size: 44px; font-weight: 600;">19</p></div>
+<p class="in" style="--i: 3; font-size: 24px; color: #2F5A35;"><b>42%</b> concluíram a compra · acima do mercado</p>
+<div class="in" style="--i: 3; width: 560px; background: #1F3655; color: #F4F1EC; border-radius: 20px; padding: 18px 36px; display: flex; justify-content: space-between; align-items: center;"><p style="font-size: 32px;">Comprou</p><p style="font-size: 44px; font-weight: 600;">8</p></div>
+</div>
+<div style="width: 440px; display: flex; flex-direction: column; gap: 24px;">
+<div class="card in" style="--i: 4;"><p class="label">Investido</p><p class="num-m">R$ 1.392</p><p class="small">Campanhas de venda no período</p></div>
+<div class="card dark in" style="--i: 5;"><p class="label">Voltou em vendas</p><p class="num-m">R$ 4.730</p><p class="small">R$ 3,40 para cada R$ 1 · segundo o Meta</p></div>
+</div>
+</div>
+<div class="foot"><img src="assets/logo-navy.png" alt="Occhio Blu"><p>QH4 · 6</p></div>
+<aside>Mostrar o caminho passo a passo. O gargalo é entre o carrinho e o pagamento: 78 pessoas colocaram peça no carrinho e só 19 foram pagar. Quem chega no pagamento compra bem (42%). Então o problema não é o pagamento em si, é o que a cliente vê no carrinho. O valor de R$ 4.730 é do Meta; conferir com o site antes da reunião.</aside>
+</section>
+<section id="publicos">
+<div class="head">
+<p class="eyebrow">02 · O que funcionou</p>
+<h2>Os resultados dos últimos 30 dias</h2>
+<p class="lead">Campanhas de venda no site, de 8/11 a 7/12 · gerenciador do Meta</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;">
+<div class="card" style="padding:28px 32px;"><p class="label">Investido</p><p class="num-m">R$ 1.392</p><p class="small">nas campanhas de venda</p></div>
+<div class="card" style="padding:28px 32px;"><p class="label">Vendas</p><p class="num-m">8</p><p class="small">vindas do anúncio</p></div>
+<div class="card" style="padding:28px 32px;"><p class="label">Custo por venda</p><p class="num-m">R$ 174</p><p class="small">investido ÷ vendas</p></div>
+<div class="card dark" style="padding:28px 32px;"><p class="label">Valor vendido</p><p class="num-m">R$ 4.730</p><p class="small">R$ 3,40 para cada R$ 1</p></div>
+</div>
+<div class="grid2">
+<div class="card dark" style="gap:14px;"><div class="row" style="justify-content:space-between;align-items:center;"><h3>Remarketing</h3><p class="pill">Melhor resultado</p></div><p class="small">Quem já visitou o site ou interagiu com a Occhio Blu</p><p class="txt"><b>4 vendas</b> · R$ 111 por venda · R$ 2.429 vendidos · <b>R$ 5,46 para cada R$ 1</b></p></div>
+<div class="card" style="gap:14px;"><div class="row" style="justify-content:space-between;align-items:center;"><h3>Público novo</h3><p class="pill">Também vendeu</p></div><p class="small">Pessoas que ainda não conhecem a marca · Sul e Sudeste, 24 a 60 anos</p><p class="txt"><b>4 vendas</b> · R$ 220 por venda · R$ 2.301 vendidos · <b>R$ 2,61 para cada R$ 1</b></p></div>
+</div>
+<div class="foot"><img src="assets/logo-navy.png" alt="Occhio Blu"><p>QH4 · 7</p></div>
+<aside>Os dois públicos trouxeram 4 vendas cada. O remarketing (quem já conhece a marca) vende mais barato: R$ 111 por venda e R$ 5,46 de volta para cada R$ 1. O público novo custa mais por venda (R$ 220), mas é ele que traz gente nova para depois o remarketing converter. Os dois trabalham juntos. Obs.: o investimento das campanhas de venda no período foi R$ 1.392 (inclui R$ 66 de um terceiro público que não vendeu).</aside>
+</section><section id="blufriday" style="flex-direction:row;gap:64px;padding:96px 128px 160px;align-items:stretch;">
+<div style="width:540px;flex:none;background:#FBFAF7;border-radius:20px;overflow:hidden;">
+<iframe src="https://www.instagram.com/p/Dfp8BrAg1XW/embed/" title="Anúncio: Vídeo Blu Friday" style="width:540px;height:824px;border:0;display:block;" loading="lazy" allowfullscreen scrolling="no"></iframe>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px;">
+<div class="head"><p class="eyebrow">02 · Os anúncios que mais venderam</p><h2>Vídeo Blu Friday</h2><p class="lead">Clique no vídeo para assistir · últimos 30 dias</p></div>
+<div class="grid2" style="gap:20px;"><div class="card" style="padding:24px 28px;gap:6px;"><p class="label">Vendas</p><p class="num-m" style="font-size:56px;">7</p></div><div class="card" style="padding:24px 28px;gap:6px;"><p class="label">Valor vendido</p><p class="num-m" style="font-size:56px;">R$ 3.403</p></div><div class="card" style="padding:24px 28px;gap:6px;"><p class="label">Investido</p><p class="num-m" style="font-size:56px;">R$ 746</p></div><div class="card" style="padding:24px 28px;gap:6px;"><p class="label">Para cada R$ 1</p><p class="num-m" style="font-size:56px;">R$ 4,56</p></div></div>
+<div class="statement" style="font-size:32px;">Foi o criativo que mais vendeu: 7 das 8 vendas do período.</div>
+<p class="small">Rodou em 4 versões. A melhor trouxe 3 vendas e R$ 2.074, a R$ 38 por venda. <a href="https://www.instagram.com/p/Dfp8BrAg1XW/">Abrir no Instagram</a></p>
+</div>
+<div class="foot"><img src="assets/logo-navy.png" alt="Occhio Blu"><p>QH4 · 8</p></div>
+<aside>O vídeo da Blu Friday trouxe 7 das 8 vendas. Mostrar para a social media o que funcionou nele: abertura, peça em destaque, oferta clara e prazo. A proposta é produzir mais vídeos nesse formato. Uma das 4 versões (AD04) não se pagou: R$ 353 por venda; vamos pausar essa e manter as que funcionam.</aside>
+</section><section id="verde" style="flex-direction:row;gap:64px;padding:96px 128px 160px;align-items:stretch;">
+<div style="width:540px;flex:none;background:#FBFAF7;border-radius:20px;overflow:hidden;">
+<iframe src="https://www.instagram.com/p/Dcub55VA_il/embed/" title="Anúncio: Vídeo “Por trás do verde intenso”" style="width:540px;height:824px;border:0;display:block;" loading="lazy" allowfullscreen scrolling="no"></iframe>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px;">
+<div class="head"><p class="eyebrow">02 · Os anúncios que mais venderam</p><h2>Vídeo “Por trás do verde intenso”</h2><p class="lead">Clique no vídeo para assistir · últimos 30 dias</p></div>
+<div class="grid2" style="gap:20px;"><div class="card" style="padding:24px 28px;gap:6px;"><p class="label">Investido</p><p class="num-m" style="font-size:56px;">R$ 11</p></div><div class="card" style="padding:24px 28px;gap:6px;"><p class="label">Valor vendido</p><p class="num-m" style="font-size:56px;">R$ 1.327</p></div><div class="card" style="padding:24px 28px;gap:6px;"><p class="label">Vendas</p><p class="num-m" style="font-size:56px;">1</p></div><div class="card" style="padding:24px 28px;gap:6px;"><p class="label">Para cada R$ 1</p><p class="num-m" style="font-size:56px;">R$ 118</p></div></div>
+<div class="statement" style="font-size:32px;">Pagamos R$ 11 de anúncio por uma venda de R$ 1.327 em joias.</div>
+<p class="small">É uma venda só: mostra o potencial do criativo, e o próximo passo é dar mais verba a ele para confirmar. <a href="https://www.instagram.com/p/Dcub55VA_il/">Abrir no Instagram</a></p>
+</div>
+<div class="foot"><img src="assets/logo-navy.png" alt="Occhio Blu"><p>QH4 · 9</p></div>
+<aside>Criativo com pouquíssimo investimento e uma venda alta. Não vender como regra: é um caso único, mas indica um caminho de conteúdo (bastidor, história da peça). Conversar com a social media sobre fazer mais vídeos nessa linha e testar com mais verba.</aside>
+</section><section id="gargalos">
+<div class="head">
+<p class="eyebrow">03 · Onde as clientes param</p>
+<h2>Seis pontos que encontramos no site</h2>
+</div>
+<div class="grid3" style="gap: 28px;">
+<div class="card in" style="--i: 0; padding: 30px 36px;"><h3>Frete só no carrinho</h3><p class="small">Frete grátis só acima de R$ 998, e o pedido médio é R$ 827</p><p class="pill">Site + Patrícia</p></div>
+<div class="card in" style="--i: 1; padding: 30px 36px;"><h3>Parcelamento curto</h3><p class="small">Maioria das peças em 2x ou 3x; 6x só acima de R$ 1.800</p><p class="pill">Patrícia + Site</p></div>
+<div class="card in" style="--i: 2; padding: 30px 36px;"><h3>Pix escondido</h3><p class="small">Os 5% de desconto no Pix não aparecem na página da peça</p><p class="pill">Site + QH4</p></div>
+<div class="card in" style="--i: 3; padding: 30px 36px;"><h3>Peças sem avaliação</h3><p class="small">“Não há avaliações ainda” na hora em que a cliente decide</p><p class="pill">Patrícia + Site</p></div>
+<div class="card in" style="--i: 4; padding: 30px 36px;"><h3>Carrinho esquecido</h3><p class="small">Ninguém lembra a cliente da peça que ela deixou no carrinho</p><p class="pill">Site + QH4</p></div>
+<div class="card in" style="--i: 5; padding: 30px 36px;"><h3>Pedido não pago</h3><p class="small">Pix gerado e não pago, cartão recusado: cliente perdida no fim</p><p class="pill">QH4 + Site</p></div>
+</div>
+<p class="small in" style="--i: 6;">No mercado, 40% de quem abandona o carrinho desiste por custos que aparecem só no final da compra (Baymard Institute).</p>
+<div class="foot"><img src="assets/logo-navy.png" alt="Occhio Blu"><p>QH4 · 10</p></div>
+<aside>Passar rápido por cada um, dizendo quem resolve. O frete é o suspeito principal do gargalo do carrinho: o frete grátis começa em R$ 998 e o pedido médio é R$ 827, então a maioria descobre o frete no carrinho. Decisões que são dela: valor do frete grátis e parcelamento (ambos têm custo). Ajustes de site: frete na página da peça, preço no Pix visível, avaliações nas peças, lembrete de carrinho e de Pix não pago. QH4: anúncio para quem abandonou o carrinho, comunicar frete grátis e Pix nos anúncios, levantar o motivo dos cancelamentos.</aside>
+</section>
+<section id="mercado">
+<div class="head">
+<p class="eyebrow">04 · Comparação com o mercado</p>
+<h2>Como a Occhio Blu está frente a outras lojas</h2>
+</div>
+<table class="in" style="--i: 0; font-size: 28px; color: #1F3655;">
+<tr><th style="width: 38%;">Indicador</th><th style="width: 32%;">Mercado</th><th style="width: 30%;">Occhio Blu · 30 dias</th></tr>
+<tr><td>Retorno para cada R$ 1 no anúncio</td><td>R$ 2,96 · lojas no Meta</td><td>R$ 3,40 · acima</td></tr>
+<tr><td>Visitas que viram compra</td><td>0,94% · luxo e joias</td><td>0,82% · na média</td></tr>
+<tr><td>Colocam no carrinho</td><td>1,7% · luxo e joias</td><td>8% · bem acima</td></tr>
+<tr style="background: #F3DCE3;"><td>Do carrinho, vão pagar</td><td>cerca de 37%</td><td>24% · abaixo, é o gargalo</td></tr>
+<tr><td>Começam a pagar e concluem</td><td>30% a 37% · Brasil</td><td>42% · acima</td></tr>
+</table>
+<p class="small in" style="--i: 1;">Fontes: Top Growth Marketing (15 marcas, Meta, jul/25 a jun/26), Dynamic Yield (luxo e joias), comunidade Shopify, Yampi (checkout no Brasil). Occhio Blu: gerenciador do Meta, campanhas de venda, 8/11 a 7/12.</p>
+<div class="foot"><img src="assets/logo-navy.png" alt="Occhio Blu"><p>QH4 · 11</p></div>
+<aside>Mensagem: hoje estamos na média do mercado ou acima em quase tudo. O único ponto abaixo é exatamente o gargalo que identificamos, entre o carrinho e o pagamento. De maio a novembro estávamos abaixo do mercado, então a preocupação dela com aquele período fazia sentido. Joias são a categoria de menor conversão do e-commerce, porque é compra pensada, muitas vezes presente.</aside>
+</section>
+<section id="ticket" class="navy">
+<div class="head">
+<p class="eyebrow">05 · A conta do lucro</p>
+<h2>Peça de valor alto não se vende com custo de peça barata</h2>
+</div>
+<div class="grid3">
+<div class="card in" style="--i: 0; background: #F4F1EC; color: #1F3655;">
+<p class="label">Pedido médio Occhio Blu</p>
+<p class="num">R$ 827</p>
+<p class="small">Pedidos concluídos no site, jan a nov de 2026</p>
+</div>
+<div class="card in" style="--i: 1; background: #2A4466;">
+<p class="label" style="color: #D9C3A0;">Pedido médio do e-commerce</p>
+<p class="num">R$ 537</p>
+<p class="small" style="color: #C9D3E0;">Média brasileira em 2025 (ABIACOM)</p>
+</div>
+<div class="card in" style="--i: 2; background: #2A4466;">
+<p class="label" style="color: #D9C3A0;">Custo da venda sobre o pedido</p>
+<p class="num">21%</p>
+<p class="small" style="color: #C9D3E0;">R$ 174 de anúncio em um pedido de R$ 827</p>
+</div>
+</div>
+<p class="lead in" style="--i: 3; width: 1550px;">Por isso, o custo por venda sozinho não diz se está caro. O que importa é quanto sobra de cada pedido depois de pagar a peça, as taxas e o frete: a sua margem.</p>
+<div class="foot"><img src="assets/logo-white.png" alt="Occhio Blu"><p>QH4 · 12</p></div>
+<aside>Ponto educativo pedido por ela. Em lojas que anunciam no Meta, o custo por venda varia cerca de 29 vezes entre uma loja e outra, por causa do preço do produto. Uma loja de peça de R$ 80 não pode pagar R$ 174 por venda; uma loja de pedido médio de R$ 827 pode, se a margem cobrir. Passar para a próxima tela, que mostra essa conta.</aside>
+</section>
+<section id="lucro">
+<div class="head">
+<p class="eyebrow">05 · A conta do lucro</p>
+<h2>Até quanto cada venda pode custar sem dar prejuízo</h2>
+</div>
+<div class="row" style="gap: 48px; align-items: flex-start;">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 24px;">
+<p class="statement in" style="--i: 0; font-size: 32px;">Lucro = vendas × sua margem − anúncio − mensalidade</p>
+<table class="in" style="--i: 1; font-size: 30px; color: #1F3655;">
+<tr><th style="width: 30%;">Se sobra</th><th style="width: 36%;">Cada R$ 1 precisa voltar</th><th style="width: 34%;">Custo máximo por venda</th></tr>
+<tr><td>30%</td><td>R$ 3,33</td><td>R$ 248</td></tr>
+<tr><td>40%</td><td>R$ 2,50</td><td>R$ 331</td></tr>
+<tr><td>50%</td><td>R$ 2,00</td><td>R$ 414</td></tr>
+<tr><td>60%</td><td>R$ 1,67</td><td>R$ 496</td></tr>
+</table>
+<p class="small in" style="--i: 2;">Custo máximo por venda = pedido médio de R$ 827 × margem. Ainda sem contar a mensalidade.</p>
+</div>
+<div style="width: 520px; display: flex; flex-direction: column; gap: 24px;">
+<div class="card dark in" style="--i: 3;"><p class="label">Hoje · últimos 30 dias</p><p class="num-m">R$ 174</p><p class="small">por venda · R$ 3,40 de volta para cada R$ 1 (Meta)</p></div>
+<div class="card gold in" style="--i: 4;"><p class="label" style="color: #7A5A2E;">Falta para fechar</p><p class="txt">Sua margem real e o que entra no seu custo para vender</p><p class="small" style="color: #1F3655;"><a href="calculadora.html">Abrir a calculadora do lucro</a></p></div>
+</div>
+</div>
+<div class="foot"><img src="assets/logo-navy.png" alt="Occhio Blu"><p>QH4 · 13</p></div>
+<aside>Aqui abrimos a calculadora ao vivo com ela, colocando a margem real e a mensalidade. Ler a tabela assim: se de cada venda sobram 50%, o anúncio pode custar até R$ 414 por venda e cada R$ 1 precisa voltar pelo menos R$ 2. Hoje está em R$ 174 por venda, segundo o Meta. Mas a mensalidade da QH4 também precisa ser paga pelas vendas: a calculadora mostra quantas vendas por mês cobrem anúncio e mensalidade. Não afirmar lucro ou prejuízo antes de ter a margem dela.</aside>
+</section>
+<section id="recompra">
+<div class="head">
+<p class="eyebrow">05 · A recompra</p>
+<h2>A cliente que volta vale 2,4 vezes mais</h2>
+</div>
+<div class="grid3">
+<div class="card in" style="--i: 0;">
+<p class="label">Voltaram a comprar</p>
+<p class="num">19</p>
+<p class="small">Clientes que compraram em meses diferentes, 1 em cada 13</p>
+</div>
+<div class="card in" style="--i: 1;">
+<p class="label">Faturamento delas</p>
+<p class="num">R$ 38 mil</p>
+<p class="small">17% de tudo que o site vendeu no período</p>
+</div>
+<div class="card dark in" style="--i: 2;">
+<p class="label">Quanto vale cada uma</p>
+<p class="num">2,4×</p>
+<p class="small">R$ 2.001 em média, contra R$ 819 de quem comprou uma vez</p>
+</div>
+</div>
+<div class="statement in" style="--i: 3;">Uma cliente trazida pelo anúncio não vale só a primeira compra. Se a primeira venda apenas empata, a segunda já é lucro.</div>
+<p class="small in" style="--i: 4;">Pedidos concluídos no site, de janeiro de 2025 a novembro de 2026. Compras no salão e pelo WhatsApp não entram, então a recompra real tende a ser maior.</p>
+<div class="foot"><img src="assets/logo-navy.png" alt="Occhio Blu"><p>QH4 · 14</p></div>
+<aside>Argumento forte, mas só depois de mostrar a conta da primeira venda. Exemplo real (sem citar nomes na reunião): uma cliente comprou R$ 407 em janeiro de 2025, R$ 4.690 em setembro e R$ 5.596 em março de 2026. A conta do anúncio não pode olhar só a primeira compra. Ação ligada: comunicar com quem já comprou (WhatsApp, lista de clientes, anúncio para compradoras), que custa muito menos que conquistar uma cliente nova.</aside>
+</section>
+<section id="plano">
+<div class="head">
+<p class="eyebrow">06 · Próximos 30 dias</p>
+<h2>Plano e critério de decisão</h2>
+</div>
+<div class="row" style="gap: 48px; align-items: flex-start;">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 20px;">
+<div class="row in" style="--i: 0; gap: 20px; align-items: flex-start;"><p class="pill good">1</p><p class="txt"><b>Verba só no que vende:</b> campanhas de venda e anúncio para quem deixou peça no carrinho</p></div>
+<div class="row in" style="--i: 1; gap: 20px; align-items: flex-start;"><p class="pill good">2</p><p class="txt"><b>Ajustes no site:</b> frete na página da peça, preço no Pix, avaliações e lembrete de carrinho</p></div>
+<div class="row in" style="--i: 2; gap: 20px; align-items: flex-start;"><p class="pill good">3</p><p class="txt"><b>Compra teste e gravação das visitas</b> para confirmar onde a cliente trava</p></div>
+<div class="row in" style="--i: 3; gap: 20px; align-items: flex-start;"><p class="pill good">4</p><p class="txt"><b>Recompra:</b> comunicação com quem já comprou</p></div>
+</div>
+<div style="width: 640px; display: flex; flex-direction: column; gap: 24px;">
+<div class="card dark in" style="--i: 4;"><p class="label">Critério de decisão</p><p class="txt">Custo por venda abaixo de <b>R$ [__]</b>, calculado pela sua margem e mensalidade. Acompanhamento semanal. Se passar do limite, pausamos e revemos juntos.</p></div>
+<div class="card gold in" style="--i: 5;"><p class="label" style="color: #7A5A2E;">Precisamos de você</p><p class="small" style="color: #1F3655;">Margem real · decisão sobre frete grátis e parcelamento · contato de quem cuida do site</p></div>
+</div>
+</div>
+<div class="foot"><img src="assets/logo-navy.png" alt="Occhio Blu"><p>QH4 · 15</p></div>
+<aside>Fechar a reunião com o número do critério preenchido junto com ela, a partir da calculadora. Exemplo: margem de 50% e custo máximo por venda de R$ 414. Combinar o acompanhamento semanal e a data da próxima revisão. Deixar claro que a decisão continua sendo dela, agora com um número objetivo.</aside>
+</section>
+
+</div>
+<div id="notes" role="dialog" aria-label="Anotações do apresentador"><b>ANOTAÇÕES · tecla N</b><div id="notesTxt"></div></div>
+<nav id="bar" aria-label="Navegação">
+<button id="prev" aria-label="Slide anterior">←</button>
+<span id="count"></span>
+<button id="next" aria-label="Próximo slide">→</button>
+<button id="nt" aria-label="Anotações">Notas</button>
+<button id="fs" aria-label="Tela cheia">Tela cheia</button>
+</nav>
+<script>
+{
+const st=document.getElementById('stage');
+const ss=[...st.querySelectorAll(':scope>section')];
+let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`;}
+function go(n){i=Math.max(0,Math.min(ss.length-1,n));ss.forEach((s,j)=>s.classList.toggle('active',j===i));document.getElementById('count').textContent=(i+1)+' / '+ss.length;const a=ss[i].querySelector('aside');document.getElementById('notesTxt').textContent=a?a.textContent:'';if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));}
+const h=parseInt(location.hash.slice(1));go(isFinite(h)?h-1:0);
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(ss.length-1);else if(e.key.toLowerCase()==='n')document.getElementById('notes').classList.toggle('on');else if(e.key.toLowerCase()==='f')full();});
+function full(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('nt').onclick=()=>document.getElementById('notes').classList.toggle('on');
+document.getElementById('fs').onclick=full;
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null});
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(isFinite(n)&&n-1!==i)go(n-1)});
+}
+</script>
+</body>
+</html>
