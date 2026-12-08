@@ -4,186 +4,209 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora do lucro · Occhio Blu</title>
-<meta name="claude:search" content="Calculadora de lucro de anúncios para uma loja de joias, em quatro passos: os números do anúncio já preenchidos, a margem e a mensalidade informadas pela dona, o resultado do mês e as vendas necessárias para empatar e para ter lucro, e uma tabela de exemplos por margem. Inclui um ajudante para calcular a margem a partir do preço, custo da peça, taxas e frete. Visual azul-marinho e creme.">
+<meta name="claude:search" content="Simulador de lucro de anúncios para uma loja de joias. A pessoa arrasta três controles (vendas por mês, custo de cada venda e valor de cada venda), informa a margem e a mensalidade da agência, e vê na hora o resultado do mês, a conta linha por linha e o que precisaria mudar para empatar ou ter lucro. Inclui um ajudante para calcular a margem. Visual azul-marinho e creme.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, plain-spoken money tool for a jewellery owner who is not from marketing
-   IDEA: a ledger worked through in four numbered steps, like a jeweller's order sheet
-   PICTURE: the three result cards (mês, empatar, lucro), large, right after the inputs
-   COLOUR and TYPE: Occhio Blu navy #1F3655, cream #F4F1EC, champagne #C9A46A, green for lucro, wine for prejuízo; Jost
-   LAYOUT: brand band, then one column of steps, max 1000px, cards wrap on phones */
+/* VOICE: calm what-if tool for a jewellery owner, plain words
+   IDEA: a mixing desk with three faders (vendas, custo por venda, valor por venda) feeding a written monthly bill
+   PICTURE: the result card and the line-by-line conta beside the faders, changing live
+   COLOUR and TYPE: Occhio Blu navy #1F3655, cream #F4F1EC, champagne #C9A46A, green lucro, wine prejuízo; Jost
+   LAYOUT: brand band; two columns (controles | resultado), stacking under 900px */
 :root{color-scheme:light dark;--bg:light-dark(#F4F1EC,#101B2C);--card:light-dark(#FBFAF7,#18263B);--ink:light-dark(#1F3655,#EEF1F5);--soft:light-dark(#4A5568,#B8C3D2);--line:light-dark(#E4DCCD,#2A3B55);--gold:#C9A46A;--good:#2F5A35;--bad:#8E2F4C}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Jost',Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Jost',Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
-.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.top{background:#1F3655;color:#F4F1EC;padding:clamp(24px,4vw,48px) 0}
-.top .wrap{display:flex;flex-direction:column;gap:10px}
+.top{background:#1F3655;color:#F4F1EC;padding:clamp(22px,3.5vw,40px) 0}
+.top .wrap{display:flex;flex-direction:column;gap:8px}
 .brand{font-size:15px;letter-spacing:.16em;color:#D9C3A0;font-weight:500}
-.top h1{font-size:clamp(30px,4.4vw,46px);font-weight:600}
-.top p{margin:0;color:#C9D3E0;max-width:60ch;font-size:18px}
+.top h1{font-size:clamp(30px,4.2vw,44px);font-weight:600}
+.top p{margin:0;color:#C9D3E0;max-width:66ch}
 </style>
 <header class="top"><div class="wrap">
 <a href="index.html#13" style="color:#D9C3A0;font-size:15px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">← Voltar à apresentação</a>
 <span class="brand">OCCHIO BLU · QH4</span>
 <h1>Calculadora do lucro</h1>
-<p>Responde duas perguntas: <b style="color:#fff">com o anúncio de hoje, o mês fecha no lucro ou no prejuízo?</b> E <b style="color:#fff">quantas vendas por mês precisamos para dar lucro?</b></p>
+<p>Mexa nos três controles e veja na hora se o mês fecha no lucro ou no prejuízo, e o que precisa mudar para empatar ou lucrar.</p>
 </div></header>
 
 <style>
-main{padding:28px 0 56px}
-.step{display:flex;flex-direction:column;gap:14px;margin-top:34px}
-.step:first-child{margin-top:0}
-.sh{display:flex;gap:14px;align-items:center}
-.sn{flex:none;width:40px;height:40px;border-radius:50%;background:#1F3655;color:#F4F1EC;display:grid;place-items:center;font-weight:600}
-.sh h2{font-size:26px}
-.sh p{margin:0;color:var(--soft);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:720px){.grid,.grid2{grid-template-columns:minmax(0,1fr)}}
-.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
-.box.key{border:2px solid var(--gold)}
-.box label{font-weight:600}
-.box small{color:var(--soft);font-size:14px;line-height:1.45}
-.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
-.inp span{padding:0 12px;color:var(--soft);font-weight:500;white-space:nowrap}
-.inp input{flex:1;width:100%;border:0;background:transparent;color:var(--ink);font:600 20px 'Jost',Arial,sans-serif;padding:10px 12px;min-height:48px}
-.inp input:focus{outline:none}.inp:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
-.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--gold) 30%,transparent)}
-details{background:var(--card);border:1px dashed var(--gold);border-radius:18px;padding:14px 20px}
+main{padding:26px 0 56px}
+.g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.g{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.k{font-size:13px;letter-spacing:.1em;font-weight:600;color:var(--soft)}
+.ctl{padding:18px 0;border-top:1px solid var(--line)}
+.ctl:first-of-type{border-top:0;padding-top:12px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ch label{font-weight:600;font-size:18px}
+.num{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);width:150px;flex:none}
+.num span{padding:0 0 0 10px;color:var(--soft);font-size:15px}
+.num input{width:100%;border:0;background:transparent;color:var(--ink);font:600 20px 'Jost',Arial,sans-serif;padding:6px 10px;text-align:right;min-height:44px}
+.num input:focus{outline:none}.num:focus-within{border-color:var(--gold)}
+input[type=range]{width:100%;margin:14px 0 6px;accent-color:#1F3655;height:28px}
+.hint{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 14px}
+.hint b{color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.fld{border:2px solid var(--gold);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.fld label{font-weight:600}
+.fld small{font-size:13px;color:var(--soft);line-height:1.4}
+.fld .num{width:100%}
+.reset{margin-top:16px;font:600 15px 'Jost',Arial,sans-serif;background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.reset:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+details{margin-top:16px;border:1px dashed var(--gold);border-radius:16px;padding:12px 16px}
 summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
-summary:focus-visible{outline:3px solid var(--gold);border-radius:8px}
-.help{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
-@media(max-width:720px){.help{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.help label{font-size:14px;font-weight:600}
-.hres{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px;font-size:16px}
-.btn{font:600 16px 'Jost',Arial,sans-serif;background:#1F3655;color:#F4F1EC;border:0;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer}
-.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.help label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+.help .num{width:100%}
+.hres{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.btn{font:600 15px 'Jost',Arial,sans-serif;background:#1F3655;color:#F4F1EC;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
 </style>
-<main><div class="wrap">
+<main><div class="wrap"><div class="g">
 
-<section class="step">
-<div class="sh"><span class="sn">1</span><div><h2>Os números do anúncio</h2><p>Já preenchidos com os últimos 30 dias (gerenciador do Meta). Só mude se quiser testar outro período.</p></div></div>
-<div class="grid">
-<div class="box"><label for="invest">Investido em anúncio no mês</label><div class="inp"><span>R$</span><input id="invest" inputmode="decimal" value="1392"></div></div>
-<div class="box"><label for="vendas">Vendas que vieram do anúncio</label><div class="inp"><input id="vendas" inputmode="decimal" value="8"><span>vendas</span></div></div>
-<div class="box"><label for="receita">Valor total dessas vendas</label><div class="inp"><span>R$</span><input id="receita" inputmode="decimal" value="4730"></div></div>
-</div>
-<p style="margin:0;color:var(--soft);font-size:15px">Com isso: cada venda custou <b id="cpaT" style="color:var(--ink)">—</b> de anúncio, e cada venda foi, em média, de <b id="tkT" style="color:var(--ink)">—</b>.</p>
-</section>
+<section class="card" aria-label="Controles">
+<div class="k">MEXA NOS TRÊS CONTROLES</div>
 
-<section class="step">
-<div class="sh"><span class="sn">2</span><div><h2>O que a Patrícia informa</h2><p>São os dois únicos números que faltam.</p></div></div>
-<div class="grid2">
-<div class="box key"><span class="tag">Informado pela Patrícia</span><label for="margem">Quanto sobra de cada venda (margem)</label><div class="inp"><input id="margem" inputmode="decimal" value="50"><span>%</span></div><small>De cada R$ 100 vendidos, quanto fica depois de pagar a peça, as taxas do cartão e o frete. 50% é só um exemplo. Não sabe? Use o ajudante abaixo.</small></div>
-<div class="box key"><span class="tag">Valor do contrato</span><label for="fee">Mensalidade da QH4</label><div class="inp"><span>R$</span><input id="fee" inputmode="decimal" value="2000"></div><small>R$ 2.000 é só um exemplo: troque pelo valor real. Entra na conta porque também precisa ser paga pelas vendas. Coloque 0 para ver só o anúncio.</small></div>
+<div class="ctl">
+<div class="ch"><label for="vR">Vendas por mês pelo anúncio</label><div class="num"><input id="vN" inputmode="numeric" aria-label="Vendas por mês"></div></div>
+<input type="range" id="vR" min="1" max="60" step="1">
+<div class="hint"><span>Hoje: <b>8</b></span><span id="vH"></span></div>
 </div>
+
+<div class="ctl">
+<div class="ch"><label for="cR">Custo de cada venda (CAC)</label><div class="num"><span>R$</span><input id="cN" inputmode="numeric" aria-label="Custo de cada venda"></div></div>
+<input type="range" id="cR" min="10" max="600" step="1">
+<div class="hint"><span>Hoje: <b>R$ 174</b> (R$ 1.392 ÷ 8 vendas)</span><span id="cH"></span></div>
+</div>
+
+<div class="ctl">
+<div class="ch"><label for="tR">Valor de cada venda</label><div class="num"><span>R$</span><input id="tN" inputmode="numeric" aria-label="Valor de cada venda"></div></div>
+<input type="range" id="tR" min="150" max="2000" step="1">
+<div class="hint"><span>Hoje: <b>R$ 591</b> (R$ 4.730 ÷ 8 vendas)</span><span>Pedido médio do site: <b>R$ 827</b></span><span id="tH"></span></div>
+</div>
+
+<div class="two">
+<div class="fld"><label for="mN">Sua margem</label><div class="num"><input id="mN" inputmode="decimal"><span style="padding:0 10px 0 0">%</span></div><small>De cada R$ 100 vendidos, quanto fica depois da peça, taxas e frete. 50% é exemplo.</small></div>
+<div class="fld"><label for="fN">Mensalidade da QH4</label><div class="num"><span>R$</span><input id="fN" inputmode="decimal"></div><small>R$ 2.000 é exemplo: troque pelo valor real. 0 para ver só o anúncio.</small></div>
+</div>
+
 <details><summary>Ajudante: como descobrir a margem</summary>
-<p style="margin:10px 0 0;color:var(--soft);font-size:15px">Pense em uma peça que você vende. Preencha os valores dela:</p>
+<p style="margin:8px 0 0;color:var(--soft);font-size:15px">Pense em uma peça que você vende e preencha:</p>
 <div class="help">
-<div><label for="hp">Preço de venda</label><div class="inp"><span>R$</span><input id="hp" inputmode="decimal" value="600"></div></div>
-<div><label for="hc">Quanto a peça custou</label><div class="inp"><span>R$</span><input id="hc" inputmode="decimal" value="220"></div></div>
-<div><label for="ht">Taxa do cartão</label><div class="inp"><input id="ht" inputmode="decimal" value="5"><span>%</span></div></div>
-<div><label for="hf">Frete e embalagem pagos pela loja</label><div class="inp"><span>R$</span><input id="hf" inputmode="decimal" value="30"></div></div>
+<div><label for="hp">Preço de venda</label><div class="num"><span>R$</span><input id="hp" inputmode="decimal" value="600"></div></div>
+<div><label for="hc">Quanto a peça custou</label><div class="num"><span>R$</span><input id="hc" inputmode="decimal" value="220"></div></div>
+<div><label for="ht">Taxa do cartão</label><div class="num"><input id="ht" inputmode="decimal" value="5"><span style="padding:0 10px 0 0">%</span></div></div>
+<div><label for="hf">Frete e embalagem</label><div class="num"><span>R$</span><input id="hf" inputmode="decimal" value="30"></div></div>
 </div>
 <div class="hres"><span>Margem desta peça: <b id="hm">—</b></span><button type="button" class="btn" id="huse">Usar esta margem</button></div>
-<p style="margin:8px 0 0;color:var(--soft);font-size:14px">Valores de exemplo. O ideal é usar a margem média da loja, que o financeiro (BPO) costuma ter.</p>
+<p style="margin:6px 0 0;color:var(--soft);font-size:13px">Valores de exemplo. O ideal é a margem média da loja, que o financeiro costuma ter.</p>
 </details>
+
+<button type="button" class="reset" id="reset">Voltar aos números de hoje</button>
 </section>
 
 <style>
-.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:820px){.res{grid-template-columns:minmax(0,1fr)}}
-.rc{border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line)}
-.rc.main{color:#fff;border:0;background:#1F3655}
-.rc.main.win{background:var(--good)}.rc.main.loss{background:var(--bad)}
-.rc .k{font-size:14px;letter-spacing:.1em;font-weight:600}
-.rc .v{font-size:clamp(36px,5vw,50px);font-weight:600;line-height:1;white-space:nowrap}
-.rc .s{font-size:15px;line-height:1.45}
-.rc ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15px}
-.rc li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:6px}
-.rc li b{white-space:nowrap}
-.goal{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
-.goal .inp{width:180px}
-.warn{background:color-mix(in srgb,var(--bad) 14%,var(--card));border:1px solid var(--bad);border-radius:14px;padding:12px 16px;font-size:16px;display:none}
-.warn.on{display:block}
+.res{display:flex;flex-direction:column;gap:16px}
+.verdict{border-radius:20px;padding:22px 24px;color:#fff;background:#1F3655;display:flex;flex-direction:column;gap:4px;transition:background .3s}
+.verdict.win{background:var(--good)}.verdict.loss{background:var(--bad)}
+.verdict .k{color:rgba(255,255,255,.85)}
+.verdict .v{font-size:clamp(40px,5.5vw,58px);font-weight:600;line-height:1.05;white-space:nowrap}
+.verdict p{margin:0;font-size:16px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.row:first-of-type{border-top:0}
+.row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.row small{display:block;color:var(--soft);font-size:13px}
+.row.tot{font-weight:600;font-size:18px;border-top:2px solid var(--ink)}
+.neg{color:var(--bad)}
+.alt h3{font-size:16px;margin:4px 0 6px}
+.alt .row span{max-width:70%}
+.goal{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px;margin-bottom:6px}
+.goal .num{width:150px}
 </style>
-<section class="step" aria-live="polite">
-<div class="sh"><span class="sn">3</span><div><h2>O resultado</h2><p id="base">—</p></div></div>
-<div class="res">
-<div class="rc main" id="rm"><span class="k">RESULTADO DO MÊS HOJE</span><span class="v" id="lucro">—</span><span class="s" id="frase"></span></div>
-<div class="rc"><span class="k">PARA EMPATAR</span><span class="v" id="be">—</span><span class="s">vendas por mês pelo anúncio</span>
-<ul><li><span>Investir em anúncio</span><b id="beInv">—</b></li><li><span>Vender no total</span><b id="beRec">—</b></li></ul></div>
-<div class="rc"><span class="k">PARA TER LUCRO</span><span class="v" id="lu">—</span><span class="s">vendas por mês pelo anúncio</span>
-<ul><li><span>Investir em anúncio</span><b id="luInv">—</b></li><li><span>Vender no total</span><b id="luRec">—</b></li><li><span>Sobra no mês</span><b id="luSob">—</b></li></ul></div>
+<section class="res" aria-live="polite">
+<div class="verdict" id="vd"><span class="k">RESULTADO DO MÊS</span><span class="v" id="lucro">—</span><p id="frase"></p></div>
+
+<div class="card"><div class="k" style="margin-bottom:4px">A CONTA, LINHA POR LINHA</div>
+<div class="row"><span>Vendido<small id="l1s"></small></span><b id="l1">—</b></div>
+<div class="row"><span>Fica para a loja<small id="l2s"></small></span><b id="l2">—</b></div>
+<div class="row"><span>Anúncio<small id="l3s"></small></span><b class="neg" id="l3">—</b></div>
+<div class="row"><span>Mensalidade da QH4</span><b class="neg" id="l4">—</b></div>
+<div class="row tot"><span>Resultado</span><b id="l5">—</b></div>
 </div>
-<div class="goal"><label for="meta">Lucro que você quer que sobre por mês:</label><div class="inp"><span>R$</span><input id="meta" inputmode="decimal" value="1000"></div></div>
-<div class="warn" id="warn">Com essa margem, cada venda custa mais em anúncio do que deixa de dinheiro. Vender mais assim aumenta o prejuízo: primeiro é preciso baixar o custo de cada venda (os ajustes do site servem para isso).</div>
-<p style="margin:0;color:var(--soft);font-size:14px">"Empatar" e "ter lucro" consideram que cada venda continua custando o mesmo em anúncio e tendo o mesmo valor médio de hoje. Para vender mais, o investimento em anúncio cresce junto.</p>
+
+<div class="card alt"><div class="k">PARA EMPATAR, MUDANDO SÓ UM CONTROLE</div>
+<div class="row"><span>Vendas por mês<small>com o custo e o valor de agora</small></span><b id="e1">—</b></div>
+<div class="row"><span>ou custo de cada venda até<small>com as vendas e o valor de agora</small></span><b id="e2">—</b></div>
+<div class="row"><span>ou valor de cada venda<small>com as vendas e o custo de agora</small></span><b id="e3">—</b></div>
+</div>
+
+<div class="card alt"><div class="k">PARA TER LUCRO</div>
+<div class="goal"><label for="gN">Quanto quer que sobre no mês:</label><div class="num"><span>R$</span><input id="gN" inputmode="decimal"></div></div>
+<div class="row"><span>Vendas por mês</span><b id="p1">—</b></div>
+<div class="row"><span>ou custo de cada venda até</span><b id="p2">—</b></div>
+<div class="row"><span>ou valor de cada venda</span><b id="p3">—</b></div>
+</div>
+<p style="margin:0;color:var(--soft);font-size:13px">Números de hoje: campanhas de venda de 8/11 a 7/12/2026, gerenciador do Meta. A conta não inclui outros custos fixos da loja.</p>
 </section>
 
-<style>
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:16px}
-th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-th{font-size:14px;color:var(--soft);font-weight:600}
-tr:last-child td{border-bottom:0}
-td.win{color:var(--good);font-weight:600}td.loss{color:var(--bad);font-weight:600}
-tr.cur{background:color-mix(in srgb,var(--gold) 18%,transparent)}
-.scroll{overflow-x:auto;border-radius:18px}
-</style>
-<section class="step">
-<div class="sh"><span class="sn">4</span><div><h2>Exemplos com outras margens</h2><p>Mesmos números do anúncio e mesma mensalidade, mudando só a margem.</p></div></div>
-<div class="scroll"><table><thead><tr><th>Se sobrar</th><th>Resultado do mês hoje</th><th>Vendas para empatar</th><th>Vendas para ter lucro</th></tr></thead><tbody id="ex"></tbody></table></div>
-</section>
-
-</div></main>
+</div></div></main>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const ids=['invest','vendas','receita','margem','fee','meta'];
-const brl=v=>(v<0?'− ':'')+'R$ '+Math.abs(Math.round(v)).toLocaleString('pt-BR');
-const num=id=>{const n=parseFloat(String($(id).value).replace(/\./g,'').replace(',','.'));return isFinite(n)?n:0};
-function load(){try{const s=JSON.parse(localStorage.getItem('ob-calc2')||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]})}catch(e){}}
-function save(){try{const s={};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem('ob-calc2',JSON.stringify(s))}catch(e){}}
-function model(m,inv,v,r,fee,meta){
-  const tk=v>0?r/v:0, cpa=v>0?inv/v:0, sobra=tk*m, net=sobra-cpa;
-  const lucro=r*m-inv-fee;
-  const need=x=>{if(net<=0)return null;const n=Math.ceil(x/net);return n>100?Infinity:n};
-  const be=need(fee), lu=need(fee+meta);
-  return {tk,cpa,net,lucro,be,lu};
+const D={v:8,c:174,t:591,m:50,f:2000,g:1000};
+const brl=x=>(x<0?'− ':'')+'R$ '+Math.abs(Math.round(x)).toLocaleString('pt-BR');
+const pn=s=>{const n=parseFloat(String(s).replace(/\./g,'').replace(',','.'));return isFinite(n)?n:0};
+let S={...D};
+try{Object.assign(S,JSON.parse(localStorage.getItem('ob-sim')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ob-sim',JSON.stringify(S))}catch(e){}};
+const pairs=[['vR','vN','v'],['cR','cN','c'],['tR','tN','t']];
+function fill(){pairs.forEach(([r,n,k])=>{$(r).value=S[k];$(n).value=S[k]});$('mN').value=S.m;$('fN').value=S.f;$('gN').value=S.g}
+function need(v,c,t,m,cost){
+  const net=t*m-c;
+  const n=net>0?Math.ceil(cost/net):null;
+  const cmax=v>0?t*m-cost/v:null;
+  const tmin=v>0&&m>0?(v*c+cost)/(v*m):null;
+  return {n:n==null||n>500?null:n,cmax:cmax!=null&&cmax>0?cmax:null,tmin};
 }
-function helper(){const p=num('hp'),c=num('hc'),t=num('ht'),f=num('hf');const m=p>0?(p-c-p*t/100-f)/p*100:0;$('hm').textContent=p>0?Math.round(m)+'%':'—';return Math.round(m)}
 function calc(){
-  const m=num('margem')/100,inv=num('invest'),v=num('vendas'),r=num('receita'),fee=num('fee'),meta=num('meta');
-  const o=model(m,inv,v,r,fee,meta);
-  $('cpaT').textContent=v>0?brl(o.cpa):'—';$('tkT').textContent=v>0?brl(o.tk):'—';
-  $('base').textContent=v>0?`Com ${v} vendas, ${brl(inv)} de anúncio, margem de ${Math.round(m*100)}% e mensalidade de ${brl(fee)}.`:'Preencha os números do anúncio.';
-  const ok=m>0&&v>0;
-  $('lucro').textContent=ok?brl(o.lucro):'—';
-  const rm=$('rm');rm.classList.toggle('win',ok&&o.lucro>=0);rm.classList.toggle('loss',ok&&o.lucro<0);
-  $('frase').textContent=!ok?'':o.lucro>=0?`Lucro: depois de pagar anúncio${fee>0?' e mensalidade':''}, sobram ${brl(o.lucro)}.`:`Prejuízo: faltam ${brl(-o.lucro)} para pagar anúncio${fee>0?' e mensalidade':''}.`;
-  const set=(n,a,b,c)=>{const bad=n==null||n===Infinity;$(a).textContent=n==null?'—':n===Infinity?'+100':String(n);$(b).textContent=bad?'—':brl(n*o.cpa);$(c).textContent=bad?'—':brl(n*o.tk)};
-  set(ok?o.be:null,'be','beInv','beRec');set(ok?o.lu:null,'lu','luInv','luRec');
-  $('luSob').textContent=ok&&o.lu!=null&&o.lu!==Infinity?brl(o.lu*o.net-fee):'—';
-  $('warn').classList.toggle('on',ok&&(o.net<=0||o.be===Infinity));
-  const cur=Math.round(m*100);
-  $('ex').innerHTML=[30,40,50,60,70].map(p=>{const e=model(p/100,inv,v,r,fee,meta);const cls=e.lucro>=0?'win':'loss';return `<tr${p===cur?' class="cur"':''}><td>${p}%</td><td class="${cls}">${v>0?(e.lucro>=0?'Lucro de ':'Prejuízo de ')+brl(Math.abs(e.lucro)).replace('− ',''):'—'}</td><td>${e.be==null||e.be===Infinity?'não fecha':e.be+' vendas'}</td><td>${e.lu==null||e.lu===Infinity?'não fecha':e.lu+' vendas'}</td></tr>`}).join('');
+  const v=S.v,c=S.c,t=S.t,m=S.m/100,f=S.f,g=S.g;
+  const vend=v*t,fica=vend*m,ad=v*c,res=fica-ad-f;
+  $('lucro').textContent=m>0?brl(res):'—';
+  $('vd').classList.toggle('win',m>0&&res>=0);$('vd').classList.toggle('loss',m>0&&res<0);
+  $('frase').textContent=m<=0?'Preencha a sua margem.':res>=0?'Lucro: sobra dinheiro depois de pagar anúncio e mensalidade.':'Prejuízo: falta dinheiro para pagar anúncio e mensalidade.';
+  $('l1').textContent=brl(vend);$('l1s').textContent=`${v} vendas × ${brl(t)}`;
+  $('l2').textContent=brl(fica);$('l2s').textContent=`margem de ${S.m}% · o resto paga peça, taxas e frete`;
+  $('l3').textContent=brl(-ad);$('l3s').textContent=`${v} vendas × ${brl(c)} de custo por venda`;
+  $('l4').textContent=brl(-f);
+  $('l5').textContent=brl(res);$('l5').className=res<0?'neg':'';
+  const e=need(v,c,t,m,f),p=need(v,c,t,m,f+g);
+  const vt=x=>x==null?'não fecha com esse custo':x+' vendas',ct=x=>x==null?'só o custo não basta':brl(x),tt=x=>x==null?'—':brl(x);
+  $('e1').textContent=vt(e.n);$('e2').textContent=ct(e.cmax);$('e3').textContent=tt(e.tmin);
+  $('p1').textContent=vt(p.n);$('p2').textContent=ct(p.cmax);$('p3').textContent=tt(p.tmin);
+  $('vH').innerHTML=e.n==null?'':`Para empatar: <b>${e.n}</b>`;
+  $('cH').innerHTML=`Para empatar: <b>${e.cmax==null?'não fecha':'até '+brl(e.cmax)}</b>`;
+  $('tH').innerHTML=e.tmin==null?'':`Para empatar: <b>${brl(e.tmin)}</b>`;
   save();
 }
-load();
-ids.forEach(i=>$(i).addEventListener('input',calc));
+pairs.forEach(([r,n,k])=>{
+  $(r).addEventListener('input',()=>{S[k]=+$(r).value;$(n).value=S[k];calc()});
+  $(n).addEventListener('input',()=>{S[k]=Math.max(0,pn($(n).value));$(r).value=S[k];calc()});
+});
+[['mN','m'],['fN','f'],['gN','g']].forEach(([id,k])=>$(id).addEventListener('input',()=>{S[k]=Math.max(0,pn($(id).value));calc()}));
+$('reset').addEventListener('click',()=>{S={...D,m:S.m,f:S.f,g:S.g};fill();calc()});
+function helper(){const p=pn($('hp').value),c=pn($('hc').value),t=pn($('ht').value),fr=pn($('hf').value);const m=p>0?Math.round((p-c-p*t/100-fr)/p*100):0;$('hm').textContent=p>0?m+'%':'—';return m}
 ['hp','hc','ht','hf'].forEach(i=>$(i).addEventListener('input',helper));
-$('huse').addEventListener('click',()=>{$('margem').value=helper();calc();$('margem').focus()});
-helper();calc();
+$('huse').addEventListener('click',()=>{S.m=helper();$('mN').value=S.m;calc();$('mN').focus()});
+fill();helper();calc();
 }
 </script>
 </body>
